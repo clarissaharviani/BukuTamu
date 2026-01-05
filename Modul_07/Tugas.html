@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lowongan Kerja</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+
+<h2>Lowongan Kerja</h2>
+
+<form id="formLowongan">
+  <input type="text" id="id" placeholder="ID Lowongan" required><br><br>
+  <input type="text" id="posisi" placeholder="Posisi" required><br><br>
+  <input type="text" id="perusahaan" placeholder="Perusahaan" required><br><br>
+  <input type="text" id="lokasi" placeholder="Lokasi" required><br><br>
+  <input type="text" id="deskripsi" placeholder="Deskripsi" required><br><br>
+  <button type="submit">Tambah</button>
+</form>
+
+<br>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Posisi</th>
+      <th>Perusahaan</th>
+      <th>Lokasi</th>
+      <th>Deskripsi</th>
+    </tr>
+  </thead>
+  <tbody id="DataLowongan"></tbody>
+</table>
+
+<script>
+const script_url = "https://script.google.com/a/macros/uniku.ac.id/s/AKfycbwg33N9n-Nh8lKxNT9HgbEkrMHRZkE3lhelf3NBY6h7HSi9spB0JrKfoz1JyYyiJz71/exec";
+
+$(document).ready(function() {
+  loadData();
+
+  $('#formLowongan').submit(function(e) {
+    e.preventDefault();
+
+    $.ajax({
+      url: script_url,
+      type: "GET",
+      dataType: "json",
+      data: {
+        action: "insert",
+        id: $('#id').val(),
+        posisi: $('#posisi').val(),
+        perusahaan: $('#perusahaan').val(),
+        lokasi: $('#lokasi').val(),
+        deskripsi: $('#deskripsi').val()
+      },
+      success: function() {
+        alert("Data berhasil ditambahkan");
+        loadData();
+        $('#formLowongan')[0].reset();
+      }
+    });
+  });
+});
+
+function loadData() {
+  $.ajax({
+    url: script_url,
+    type: "GET",
+    dataType: "json",
+    data: { action: "read" },
+    success: function(data) {
+      let html = "";
+      for (let i = 0; i < data.length; i++) {
+        html += `
+          <tr>
+            <td>${data[i][0]}</td>
+            <td>${data[i][1]}</td>
+            <td>${data[i][2]}</td>
+            <td>${data[i][3]}</td>
+            <td>${data[i][4]}</td>
+          </tr>
+        `;
+      }
+      $('#DataLowongan').html(html);
+    }
+  });
+}
+</script>
+
+</body>
+</html>
