@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buku Tamu</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+
+<div class="container mt-5">
+  <h2>Buku Tamu</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Nama</th>
+        <th>Email</th>
+        <th>Pesan</th>
+      </tr>
+    </thead>
+    <tbody id="guestTableBody"></tbody>
+  </table>
+</div>
+
+<script>
+const script_url = "https://script.google.com/a/macros/uniku.ac.id/s/AKfycbxc3KMRbguUNjBENa4EyVV9mV09_j6jrUQW525P10b2jl3uudjHYVBt_HHUy0tiZQ3wMg/exec";
+
+$(document).ready(function() {
+  loadGuests();
+});
+
+function loadGuests() {
+  $.ajax({
+    url: script_url,
+    type: "GET",
+    data: { action: "read" },
+    dataType: "json",
+    success: function(response) {
+      const tbody = $("#guestTableBody");
+      tbody.empty();
+      response.forEach(guest => {
+        tbody.append(`
+          <tr>
+            <td>${guest.Kode}</td>
+            <td>${guest.Nama}</td>
+            <td>${guest.Email}</td>
+            <td>${guest.Pesan}</td>
+          </tr>
+        `);
+      });
+    }
+  });
+}
+</script>
+
+</body>
+</html>
